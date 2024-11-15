@@ -17,7 +17,7 @@ Hierarchy and Subsystems
 
 Common Cgroup Subsystems
 1. cpu: Controls CPU scheduling. Processes in a cgroup can be given different levels of CPU time based on the weight assigned to the cgroup.
-	Example: Limit CPU usage to 50% of one CPU core
+`Example: Limit CPU usage to 50% of one CPU core
 	Create a cgroup:
 	#mkdir /sys/fs/cgroup/cpu/my_cgroup
 
@@ -29,7 +29,7 @@ Common Cgroup Subsystems
 	#echo 50000 > /sys/fs/cgroup/cpu/my_cgroup/cpu.cfs_quota_us    # Limit to 50% of CPU
 
 	Add a process to the cgroup:
-	#echo <PID> > /sys/fs/cgroup/cpu/my_cgroup/cgroup.procs
+	#echo <PID> > /sys/fs/cgroup/cpu/my_cgroup/cgroup.procs`
 
 2. cpuacct: Provides accounting of CPU usage for processes in a cgroup.
 	Example: Monitor CPU usage
