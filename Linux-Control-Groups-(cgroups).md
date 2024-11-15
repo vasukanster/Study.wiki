@@ -133,3 +133,7 @@ Cgroups can be managed using:
 * Direct manipulation of the cgroup filesystem (via /sys/fs/cgroup directory).
 * System utilities like cgcreate, cgexec, and cgclassify (part of the cgroup-tools package).
 * systemd: Many modern Linux distributions use systemd, which integrates cgroups management for system and service-level resource management.
+
+For example, the following sequence of commands will setup a cgroup named “Charlie”, containing just CPUs 2 and 3, and Memory Node 1, and then start a subshell ‘sh’ in that cgroup:
+
+![image](https://github.com/user-attachments/assets/3cdedaf2-907b-4d77-8c67-1e0b247f4260)
