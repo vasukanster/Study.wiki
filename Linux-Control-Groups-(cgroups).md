@@ -137,3 +137,72 @@ Cgroups can be managed using:
 For example, the following sequence of commands will setup a cgroup named “Charlie”, containing just CPUs 2 and 3, and Memory Node 1, and then start a subshell ‘sh’ in that cgroup:
 
 ![image](https://github.com/user-attachments/assets/3cdedaf2-907b-4d77-8c67-1e0b247f4260)
+
+# Control Cgroups using systemd
+By default, systemd automatically creates a hierarchy of slice, scope and service units to provide a unified structure for the cgroup tree. With the systemctl command, you can further modify this structure by creating custom slices. Also, systemd automatically mounts hierarchies for important kernel resource controllers in the /sys/fs/cgroup/ directory.
+All processes running on the system are child processes of the systemd init process. Systemd provides three unit types that are used for the purpose of resource control
+
+1) Service — A process or a group of processes, which systemd started based on a unit configuration file. Services encapsulate the specified processes so that they can be started and stopped as one set.
+name.service
+2) Scope — A group of externally created processes. Scopes encapsulate processes that are started and stopped by arbitrary processes through the fork() function and then registered by systemd at runtime. For instance, user sessions, containers, and virtual machines are treated as scopes. Scopes are named as follows:
+name.scope
+3) Slice — A group of hierarchically organized units. Slices do not contain processes, they organize a hierarchy in which scopes and services are placed. The actual processes are contained in scopes or in services. In this hierarchical tree, every name of a slice unit corresponds to the path to a location in the hierarchy. The dash ("-") character acts as a separator of the path components. For example, if the name of a slice looks as follows:
+parent-name.slice
+
+Services, scopes, and slices are created manually by the system administrator or dynamically by programs. By default, the operating system defines a number of built-in services that are necessary to run the system. Also, there are four slices created by default:
+* -.slice — the root slice;
+* system.slice — the default place for all system services;
+* user.slice — the default place for all user sessions;
+* machine.slice — the default place for all virtual machines and Linux containers.
+
+From the systemd's perspective, a cgroup is bound to a system unit configurable with a unit file and manageable with systemd's command-line utilities. Depending on the type of application, your resource management settings can be transient or persistent.
+1. To create a transient cgroup for a service, start the service with the systemd-run command. This way, it is possible to set limits on resources consumed by the service during its runtime. Applications can create transient cgroups dynamically by using API calls to systemd.
+
+     #systemd-run --unit=name --scope --slice=slice_name command
+
+     #systemd-run --unit=toptest --slice=test top -b
+
+2. To assign a persistent cgroup to a service, edit its unit configuration file. The configuration is preserved after the system reboot, so it can be used to manage services that are started automatically. To configure a unit to be started automatically on system boot, execute the systemctl enable command. Running this command automatically creates a unit file in the /usr/lib/systemd/system/ directory. To make persistent changes to the cgroup, add or modify configuration parameters in its unit file. This default behavior can be changed with the DefaultControllers parameter in the /etc/systemd/system.conf configuration file.
+
+     #systemctl stop name.service
+
+     #systemctl kill name.service --kill-who=PID,... --signal=signal
+
+     #systemctl disable name.service
+
+     #systemctl set-property name parameter=value
+
+Example : Using systemctl set-property
+To limit the CPU and memory usage of httpd.service from the command line, type:
+
+     #systemctl set-property httpd.service CPUShares=600 MemoryLimit=500M
+
+To make this a temporary change, add the --runtime option:
+
+     #systemctl set-property --runtime httpd.service CPUShares=600 MemoryLimit=500M
+
+To display the whole cgroup hierarchy on your system, type:
+
+     $systemd-cgls
+
+     #cat proc/PID/cgroup
+
+Note: The libcgroup package use it only when you need to manage controllers not currently supported by systemd, such as net_prio. The net_prio controller is not compiled in the kernel like the rest of the controllers, rather it is a module that has to be loaded before attempting to mount it. To load this module, type as root:
+
+     #modprobe netprio_cgroup
+
+The default /etc/cgconfig.conf file installed with the libcgroup package does not contain any configuration settings, only information that systemd mounts the main resource controllers automatically.
+
+Example: Creating a mount entry
+
+To attach the net_prio controller to the default cgroup tree, add the following text to the /etc/cgconfig.conf configuration file:
+
+     mount {
+          net_prio = /sys/fs/cgroup/net_prio;
+     }
+
+Then restart the cgconfig service to apply the setting:
+
+     #systemctl restart cgconfig.service
+
+     #lssubsys -am
