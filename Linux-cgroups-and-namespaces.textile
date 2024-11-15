@@ -13,11 +13,11 @@ Hierarchy and Subsystems
 -> Cgroups are organized in hierarchical structures. A hierarchy allows for inherited resource limits and policies.
 -> Each hierarchy is associated with a set of controllers or subsystems, each responsible for a specific resource type.
 -> A hierarchy can have multiple cgroups, each with its own configuration.
-![image](https://github.com/user-attachments/assets/05943b36-d772-42e0-808d-8b38c7c62928)
+![image](https://github.com/user-attachments/assets/9d300136-c7cb-4b32-8253-120e342041a6)
 
 Common Cgroup Subsystems
 1. cpu: Controls CPU scheduling. Processes in a cgroup can be given different levels of CPU time based on the weight assigned to the cgroup.
-`Example: Limit CPU usage to 50% of one CPU core
+	Example: Limit CPU usage to 50% of one CPU core
 	Create a cgroup:
 	#mkdir /sys/fs/cgroup/cpu/my_cgroup
 
@@ -29,7 +29,7 @@ Common Cgroup Subsystems
 	#echo 50000 > /sys/fs/cgroup/cpu/my_cgroup/cpu.cfs_quota_us    # Limit to 50% of CPU
 
 	Add a process to the cgroup:
-	#echo <PID> > /sys/fs/cgroup/cpu/my_cgroup/cgroup.procs`
+	#echo <PID> > /sys/fs/cgroup/cpu/my_cgroup/cgroup.procs
 
 2. cpuacct: Provides accounting of CPU usage for processes in a cgroup.
 	Example: Monitor CPU usage
