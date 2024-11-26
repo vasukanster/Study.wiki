@@ -62,6 +62,33 @@ On the other hand, a Linux container makes use of Linux namespaces to provide th
 
 ![image](https://github.com/user-attachments/assets/269fcc12-a38f-4073-9d4a-60059a2be040)
 
+Important Notes:
+
+1) Namespaces implementation started in about 2002; the last one, true for today, (user namespaces) was completed in February 2013, in kernel 3.18.
+2) Each namespace is assigned a unique inode number when it is created. A namespace is terminated when all its processes are terminated and when its inode is not held.
+3) Apart from kernel, there were also some user space additions to give userspace support for namesapces, like ip netns add/ip netns del
+4) A member named uts_ns (uts_namespace object) was added to it, for IPC namespaces, the same principle as in UTS namespace was held, added a member named ipc_ns (ipc_namespace object) to the nsproxy object.
+	static inline struct new_utsname *utsname(void)
+	{
+	return &current->nsproxy->uts_ns->name;
+	}
+5) A network namespace is logically another copy of the network stack, with its own routing tables, firewall rules, and network devices. The network namespace is represented by a huge struct net (defined in include/net/net_namespace.h). Struct net includes all network stack ingredients, like:
+	– Loopback device.
+	– SNMP stats. (netns_mib)
+	– All network tables:routing, neighboring, etc.
+	– All sockets
+	– /procfs and /sysfs entries
+6) creating a network namespace makes empty folders in /var/run/netns/ with namespace name. Below are some commands
+    - ip netns add myns1
+    - ip netns del myns1
+	- ip netns list
+	- ip netns monitor
+	- ip link set eth0 netns myns1
+	- ip netns exec myns1 bash
+	- ip -all netns exec ip link
+7) there can be many userspace daemons which set cgroups sysfs entries (like systemd, libvirt, lxc, docker, and others) to guarantee that one will not override entries written by the other is via cgmanager, which is a userspace daemon based on DBUS messages.
+
+
 Ref:
 
 1.https://man7.org/linux/man-pages/man7/namespaces.7.html
