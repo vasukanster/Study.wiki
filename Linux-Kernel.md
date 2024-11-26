@@ -61,7 +61,9 @@ Address space:
 * Symmetric MultiProcessing (SMP): As opposed to ASMP, in SMP mode the kernel can run on any of the existing processors, just as user processes.
 
 # Linux Kernel
-![image](https://github.com/user-attachments/assets/90d9ac00-9b58-47fa-aafb-fdf9ae0757e4)
+Within the kernel layer, Linux is composed of five major subsystems: the process scheduler (sched), the memory manager (mm), the virtual file system (vfs), the network interface (net), and the inter-process communication (ipc)
+![image](https://github.com/user-attachments/assets/bd3ffcfc-449e-47d7-9f6a-76193190f6ed)
+
 
 ## Arch: 
 It implements access to various hardware bits that are architecture or machine specific such as interrupt controller, SMP controllers, BUS controllers, exceptions and interrupt setup, virtual memory handling. It also implements architecture optimized functions (e.g. memcpy, string operations, etc.)
@@ -70,7 +72,10 @@ It implements access to various hardware bits that are architecture or machine s
 The Linux kernel uses a unified device model whose purpose is to maintain internal data structures that reflect the state and structure of the system. Such information includes what devices are present, what is their status, what bus they are attached to, to what driver they are attached, etc. This information is essential for implementing system wide power management, as well as device discovery and dynamic device removal. Each subsystem has its own specific driver interface that is tailored to the devices it represents in order to make it easier to write correct drivers and to reduce code duplication. Linux supports one of the most diverse set of device drivers type, some examples are: TTY, serial, SCSI, fileystem, ethernet, USB, framebuffer, input, sound, etc.
 
 ## Process management:
-Linux implements the standard Unix process management APIs such as fork(), exec(), wait(), as well as standard POSIX threads. However, Linux processes and threads are implemented particularly different than other kernels. There are no internal structures implementing processes or threads, instead there is a struct task_struct that describe an abstract scheduling unit called task.
+Linux implements the standard Unix process management APIs such as fork(), exec(), wait(), as well as standard POSIX threads. However, Linux processes and threads are implemented particularly different than other kernels. There are no internal structures implementing processes or threads, instead there is a struct task_struct that describe an abstract scheduling unit called task. Interrupts allow hardware to communicate with the operating system. Linux distinguishes between slow and fast interrupts. A slow interrupt is a typical interrupt. Other interrupts are legal while they are being processed, and once processing has completed on a slow interrupt, Linux conducts business as usual, such as calling the scheduling algorithm. A timer interrupt is exemplary of a slow interrupt. A fast interrupt is one that is used for much less complex tasks, such as processing keyboard input. Other interrupts are disabled as they are being processed, unless explicitly enabled by the fast interrupt handler. The Linux OS uses a timer interrupt to fire off once every 10ms.
+
+![image](https://github.com/user-attachments/assets/522a8a17-340f-41d3-b596-297726479bcf)
+
 
 ## Memory management:
 * Management of the physical memory: allocating and freeing memory
@@ -78,16 +83,28 @@ Linux implements the standard Unix process management APIs such as fork(), exec(
 * User services: user address space management (e.g. mmap(), brk(), shared memory)
 * Kernel services: SL*B allocators, vmalloc
 
+![image](https://github.com/user-attachments/assets/3a4dba50-aeaf-4c78-afa5-000577225e94)
+
+The memory manager subsystem is composed of several source code modules; these can be decomposed by areas of responsibility into the following groups (shown in Figure 4):
+
+* System Call Interface - this group of modules is responsible for presenting the services of the memory manager to user processes through a well-defined interface.
+* Memory-Mapped Files (mmap) - this group of modules is responsible for supported memory-mapped file I/O.
+* Swapfile Access (swap) - this group of modules controls memory swapping. These modules initiate page-in and page-out operations.
+* Core Memory Manager (core) - these modules are responsible for the core memory manager functionality that is used by other kernel subsystems.
+* Architecture Specific Modules- these modules provide a common interface to all supported hardware platforms. These modules execute commands to change the hardware MMU's virtual memory map, and provide a common means of notifying the rest of the memory-manager subsystem when a page fault occurs.
+
 ## Block I/O management:
 The Linux Block I/O subsystem deals with reading and writing data from or to block devices: creating block I/O requests, transforming block I/O requests (e.g. for software RAID or LVM), merging and sorting the requests and scheduling them via various I/O schedulers to the block device drivers.
 ![image](https://github.com/user-attachments/assets/bed8214d-4b2f-494c-ac83-c1ba61e4f057)
 
 ## Virtual Filesystem Switch: 
 The Linux Virtual Filesystem Switch implements common / generic filesystem code to reduce duplication in filesystem drivers. 
-![image](https://github.com/user-attachments/assets/2389a6f0-a3d3-4d79-a213-dbf79544042d)
+
+![image](https://github.com/user-attachments/assets/61a6dc19-60a5-4783-aa1b-c73e86132aa4)
+
 
 ## Networking stack:
-![image](https://github.com/user-attachments/assets/975343ad-fc22-4d88-aef9-ec813e3e7380)
+![image](https://github.com/user-attachments/assets/c808df5b-4839-4aa6-b7bc-fa6d7d9ec537)
 
 ## Linux Security Modules:
 * Security Enhancened Linux
