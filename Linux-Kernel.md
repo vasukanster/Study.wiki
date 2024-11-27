@@ -117,3 +117,4 @@ The Linux Virtual Filesystem Switch implements common / generic filesystem code 
 2) https://docs.huihoo.com/linux/kernel/a2/index.html
 3) https://blog.bytebytego.com/p/ep88-linux-boot-process-explained
 4) https://docs.huihoo.com/linux/kernel/a2/index.html
+5) https://lkw.readthedocs.io/en/latest/doc/00_about_the_book.html
