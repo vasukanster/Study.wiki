@@ -11,6 +11,6 @@ Below is an example of a simple smart pointer implementation, mimicking some of 
 * Provide basic dereferencing (*) and pointer access (->).
 
 Example C++ implementation of smart pointers:
-
+[custom smart pointer](https://github.com/vasukanster/Study/blob/main/Custom%20Smart%20Pointer)
     
 
