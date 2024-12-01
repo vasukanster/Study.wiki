@@ -1,4 +1,4 @@
-## Smart Pointers
+# Smart Pointers
 It is designed to help manage the lifecycle of dynamically allocated memory more safely and efficiently. Unlike regular pointers, which require manual management of memory (i.e., explicitly deallocating memory using delete), smart pointers automatically handle memory management through automatic reference counting or destruction when the pointer is no longer needed.
 
 A Smart Pointer is a wrapper class over a pointer with an operator like * and -> overloaded. The objects of the smart pointer class look like normal pointers. But, unlike Normal Pointers, it can deallocate and free destroyed object memory.
@@ -89,3 +89,91 @@ When to Use Each Type
 * Use std::unique_ptr when you need exclusive ownership of an object and do not want to share the object with other parts of your program.
 * Use std::shared_ptr when you want multiple parts of your program to share ownership of an object and you want it to be destroyed when the last owner goes out of scope.
 * Use std::weak_ptr when you need to observe or reference an object managed by a shared_ptr, but do not want to extend the object’s lifetime unnecessarily (i.e., to avoid circular references).
+
+# Passing a Function as a Parameter in C++
+
+A function can be passed as a parameter with 3 approaches i.e.
+
+1. Passing as Pointer 
+1. Using std::function<>
+1. Using Lambdas
+
+## Passing Pointer to a Function
+
+    #include <iostream>
+    using namespace std;
+
+    // Function that add two numbers
+    int add(int x, int y) { return x + y; }
+
+    // Function that takes a pointer to a function
+    int invoke(int x, int y, int (*func)(int, int))
+    {
+	     return func(x, y);
+    }
+
+    // Driver Code
+    int main()
+    {
+	     // Pass pointers to add function as required
+	     cout << "Addition of 20 and 10 is ";
+	     cout << invoke(20, 10, &add) << '\n';
+	     return 0;
+    }
+
+## Using std::function<>
+
+    #include <functional>
+    #include <iostream>
+    using namespace std;
+
+    int add(int x, int y) { return x + y; }
+
+    // Function that accepts an object of type std::function<> as a parameter as well
+    int invoke(int x, int y, function<int(int, int)> func)
+    {
+	     return func(x, y);
+    }
+
+    // Driver code
+    int main()
+    {
+	     // Pass the required function as parameter using its name
+	     cout << "Addition of 20 and 10 is ";
+	     cout << invoke(20, 10, &add) << '\n';
+
+	     return 0;
+     }
+
+## Using Lambdas
+
+Lambdas in C++ provide a way to define inline, one-time, anonymous function objects. These lambdas can be defined in a place where it is required to pass a function as an argument.
+
+     #include <functional>
+     #include <iostream>
+     using namespace std;
+
+     // Function that takes a pointer to a function
+     int invoke(int x, int y, function<int(int, int)> func)
+     {
+	     return func(x, y);
+     }
+
+     // Driver Code
+     int main()
+     {
+	     // Perform Addition
+	     cout << "Addition of 20 and 10 is ";
+	     int k = invoke(20, 10,
+				[](int x,
+					int y) -> int {
+					return x + y;
+				});
+
+	     cout << k << '\n';
+
+	     return 0;
+     }
+
+
+Ref:https://www.geeksforgeeks.org/
