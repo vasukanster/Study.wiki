@@ -1,4 +1,4 @@
-# Smart Pointers
+# 1. Smart Pointers
 It is designed to help manage the lifecycle of dynamically allocated memory more safely and efficiently. Unlike regular pointers, which require manual management of memory (i.e., explicitly deallocating memory using delete), smart pointers automatically handle memory management through automatic reference counting or destruction when the pointer is no longer needed.
 
 A Smart Pointer is a wrapper class over a pointer with an operator like * and -> overloaded. The objects of the smart pointer class look like normal pointers. But, unlike Normal Pointers, it can deallocate and free destroyed object memory.
@@ -90,7 +90,7 @@ When to Use Each Type
 * Use std::shared_ptr when you want multiple parts of your program to share ownership of an object and you want it to be destroyed when the last owner goes out of scope.
 * Use std::weak_ptr when you need to observe or reference an object managed by a shared_ptr, but do not want to extend the object’s lifetime unnecessarily (i.e., to avoid circular references).
 
-# Passing a Function as a Parameter in C++
+# 2. Passing a Function as a Parameter in C++
 
 A function can be passed as a parameter with 3 approaches i.e.
 
@@ -175,5 +175,184 @@ Lambdas in C++ provide a way to define inline, one-time, anonymous function obje
 	     return 0;
      }
 
+# 3. Signal Handling in C++
+
+In C++, signal handling is used to manage signals sent to a program. Signals are used to indicate events that might require special handling, such as interruptions from the operating system, hardware issues, or user actions. C++ provides a way to handle signals using the signal function in the C standard library.
+
+![image](https://github.com/user-attachments/assets/dba598ca-8461-4517-97ce-68caa2f4c289)
+
+## signal function
+
+      #include <csignal> 
+      #include <iostream> 
+      using namespace std; 
+
+      void signal_handler(int signal_num) 
+      { 
+	     cout << "The interrupt signal is (" << signal_num << "). \n";
+	     exit(signal_num); 
+      } 
+
+      int main() 
+      { 
+	     // register signal SIGABRT and signal handler 
+	     signal(SIGABRT, signal_handler); 
+             //your program
+	     return 0; 
+      }
+
+## raise function
+
+      #include <csignal> 
+      #include <iostream> 
+
+      using namespace std; 
+
+      void signal_handler(int signal_num) 
+      { 
+	    cout << "Interrupt signal is (" << signal_num << ").\n";
+	    exit(signal_num); 
+      } 
+
+      int main() 
+      { 
+	    int count = 0; 
+	    signal(SIGSEGV, signal_handler);  // register signal SIGSEGV and signal handler 
+
+	    while (++count) { 
+		  cout << "Hello " << endl; 
+		        if (count == 5) 
+			     raise(SIGSEGV); 
+	    } 
+	    return 0; 
+       }
+
+# 4. Generics in C++
+
+In C++, generics are implemented using templates. A template allows you to define functions, classes, or structs that can operate with any data type without specifying the exact type in advance. Instead of writing separate code for each type, you write one definition, and the compiler generates the appropriate code for each type when it is used.
+
+Types of Templates in C++
+* Function Templates
+* Class Templates
+* Template Specialization
+* Variadic Templates
+
+## Function Templates
+
+      #include <iostream>
+
+      // Function template to swap two values of any type
+      template <typename T>
+      void swapValues(T &a, T &b) {
+            T temp = a;
+            a = b;
+            b = temp;
+      }
+
+      int main() {
+            int x = 5, y = 10;
+            std::cout << "Before swap: x = " << x << ", y = " << y << std::endl;
+            swapValues(x, y);  // Using function template with int
+            std::cout << "After swap: x = " << x << ", y = " << y << std::endl;
+
+            double a = 3.14, b = 1.59;
+            std::cout << "Before swap: a = " << a << ", b = " << b << std::endl;
+            swapValues(a, b);  // Using function template with double
+            std::cout << "After swap: a = " << a << ", b = " << b << std::endl;
+            return 0;
+      }
+
+## Class Templates
+
+      #include <iostream>
+
+      // Class template for a simple Box class
+      template <typename T>
+      class Box {
+           private:
+               T value;  // Variable of type T
+           public:
+               Box(T val) : value(val) {}
+               T getValue() {
+                    return value;
+               }
+               void setValue(T val) {
+                    value = val;
+               }
+      };
+
+      int main() {
+           Box<int> intBox(10);  // Box for integer
+           std::cout << "Box value: " << intBox.getValue() << std::endl;
+
+           Box<double> doubleBox(5.5);  // Box for double
+           std::cout << "Box value: " << doubleBox.getValue() << std::endl;
+
+           return 0;
+      }
+
+## Template Specialization
+
+Sometimes, you might need to provide a specific implementation for certain types. This is called template specialization.
+
+      #include <iostream>
+
+      // Generic template
+      template <typename T>
+      class Printer {
+           public:
+              void print(T value) {
+                   std::cout << "Generic print: " << value << std::endl;
+              }
+      };
+
+      // Specialization for `char*` (C-style strings)
+      template <>
+      class Printer<char*> {
+           public:
+              void print(char* value) {
+                   std::cout << "Specialized print for string: " << value << std::endl;
+              }
+      };
+
+      int main() {
+           Printer<int> intPrinter;
+           intPrinter.print(42);  // Generic print for int
+
+           Printer<char*> stringPrinter;
+           stringPrinter.print("Hello, world!");  // Specialized print for char*
+
+           return 0;
+      }
+
+* The general template Printer<T> handles all types.
+* The specialized template Printer<char*> is defined specifically for char* (C-style strings). When a char* is passed, the specialized version of print is used.
+
+## Variadic Templates
+
+Variadic templates allow you to write functions and classes that take an arbitrary number of template parameters.
+
+      #include <iostream>
+
+      // Base case for recursion (no arguments)
+      void print() {
+           std::cout << "End of arguments." << std::endl;
+      }
+
+      // Variadic template function to print multiple arguments
+      template <typename T, typename... Args>
+      void print(T first, Args... args) {
+          std::cout << first << " ";  // Print the first argument
+          print(args...);  // Recursively print the rest
+      }
+
+      int main() {
+          print(1, 2.5, "hello", 'A');  // Print different types
+          return 0;
+      }
+
+* template <typename T, typename... Args> defines a variadic template. T is the first parameter, and Args... is a pack of remaining parameters.
+* The function prints each argument and then recursively calls itself with the remaining arguments.
+* The base case void print() handles the situation when no arguments are left to process.
 
 Ref:https://www.geeksforgeeks.org/
