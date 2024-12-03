@@ -169,3 +169,4 @@ Ref:
 2) https://doc.opensuse.org/documentation/leap/virtualization/html/book-virtualization/cha-kvm-intro.html
 3) https://phoenixnap.com/kb/hyper-v-ubuntu
 4) https://techwithjasmin.com/virtualization/convert-vmdk-to-vhdx-and-run-it-on-hyper-v/
+5) https://www.nakivo.com/blog/hyper-v-nested-virtualization-on-azure-complete-guide/
