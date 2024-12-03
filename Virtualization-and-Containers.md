@@ -163,3 +163,9 @@ Create the VM from the Image: Once the image is created, you can use it to creat
 Access the VM: Once the VM is created, you can access it using the provided SSH key (if applicable) or through the Azure portal.
 
     $ ssh azureuser@<your-vm-public-ip>
+
+Ref:
+1) https://www.cloud4u.com/blog/virtualization/
+2) https://doc.opensuse.org/documentation/leap/virtualization/html/book-virtualization/cha-kvm-intro.html
+3) https://phoenixnap.com/kb/hyper-v-ubuntu
+4) https://techwithjasmin.com/virtualization/convert-vmdk-to-vhdx-and-run-it-on-hyper-v/
