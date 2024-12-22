@@ -93,3 +93,5 @@ SCO-Synchronous connection AG-Audio Gateway LMP-Link Manager Protocol RFCOMM-Vir
 https://www.bluetooth.com/specifications/specs/hands-free-profile-1-8/
 
 https://www.bluetooth.org/DocMan/handlers/DownloadDoc.ashx?doc_id=489628
+
+https://www.bluetooth.org/DocMan/handlers/DownloadDoc.ashx?doc_id=544797
