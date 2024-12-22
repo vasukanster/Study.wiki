@@ -29,6 +29,10 @@ SCO-Synchronous connection AG-Audio Gateway LMP-Link Manager Protocol RFCOMM-Vir
 ![image](https://github.com/user-attachments/assets/4112b02a-2ff5-4ca4-9624-adfe15333f00)
 
 18) When the CMER function is enabled and the registration status indicators has not been deactivated by the AT+BIA command, the AG shall send the +CIEV unsolicited result code with the corresponding service indicators and value whenever the AG's registration status changes. The HF shall be capable of interpreting the information provided by the +CIEV result code to determine the service availability status.
+19) Below is the sequence for Answering an incoming call (In-Band Ringtone)
+
+![image](https://github.com/user-attachments/assets/c183ae95-bfa8-463f-b974-7bfe2573a294)
+
 ### AT commands Summary
 	-> AT+BLDN(Bluetooth Last Dialed Number)
 	-> AT+BVRA(Bluetooth Voice Registration Activation)
